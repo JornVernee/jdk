@@ -3013,7 +3013,7 @@ void GraphKit::gen_native_call(address call_addr, const TypeFunc* call_type, ciN
   // the JDK implementation (nep->arg_moves & nep->return_moves) only track a single
   // register per value, even for long & double, since these represent raw register values.
 
-  uint nargs = call_type->domain()->cnt() - TypeFunc::Parms;
+  uint nargs = call_type->domain_cc()->cnt() - TypeFunc::Parms;
   uint n_filtered_args = nargs - 3; // -addr (2), -nep;
   ResourceMark rm;
   Node** argument_nodes = NEW_RESOURCE_ARRAY(Node*, n_filtered_args);
@@ -3025,7 +3025,7 @@ void GraphKit::gen_native_call(address call_addr, const TypeFunc* call_type, ciN
       vm_arg_pos < n_filtered_args; vm_arg_pos++) {
     uint vm_unfiltered_arg_pos = vm_arg_pos + 2; // +2 to skip addr (2 since long)
     Node* node = argument(vm_unfiltered_arg_pos);
-    const Type* type = call_type->domain()->field_at(TypeFunc::Parms + vm_unfiltered_arg_pos);
+    const Type* type = call_type->domain_cc()->field_at(TypeFunc::Parms + vm_unfiltered_arg_pos);
     VMReg reg = type == Type::HALF
       ? VMRegImpl::Bad()
       : argRegs[java_arg_read_pos++];
@@ -3035,7 +3035,7 @@ void GraphKit::gen_native_call(address call_addr, const TypeFunc* call_type, ciN
     arg_regs.at_put(vm_arg_pos, reg);
   }
 
-  uint n_returns = call_type->range()->cnt() - TypeFunc::Parms;
+  uint n_returns = call_type->range_cc()->cnt() - TypeFunc::Parms;
   assert(n_returns <= 2, "multiple return nyi");
   GrowableArray<VMReg> ret_regs(C->comp_arena(), n_returns, n_returns, VMRegImpl::Bad());
   const Type** ret_types = TypeTuple::fields(n_returns);
@@ -3043,7 +3043,7 @@ void GraphKit::gen_native_call(address call_addr, const TypeFunc* call_type, ciN
   VMReg* retRegs = nep->return_moves();
   for (uint vm_ret_pos = 0, java_ret_read_pos = 0;
       vm_ret_pos < n_returns; vm_ret_pos++) { // 0 or 1
-    const Type* type = call_type->range()->field_at(TypeFunc::Parms + vm_ret_pos);
+    const Type* type = call_type->range_cc()->field_at(TypeFunc::Parms + vm_ret_pos);
     VMReg reg = type == Type::HALF
       ? VMRegImpl::Bad()
       : retRegs[java_ret_read_pos++];
@@ -3057,7 +3057,7 @@ void GraphKit::gen_native_call(address call_addr, const TypeFunc* call_type, ciN
     TypeTuple::make(TypeFunc::Parms + n_returns, ret_types)
   );
 
-  CallNode* call = new CallNativeNode(new_call_type, call_addr, "optimized linkToNative", TypePtr::BOTTOM,
+  CallNode* call = new CallNativeNode(new_call_type, call_addr, "optimized linkToNative", TypePtr::BOTTOM, TypePtr::BOTTOM,
                                       arg_regs, ret_regs, nep->shadow_space(), nep->c2_reg_save_policy());
 
   set_predefined_input_for_runtime_call(call);

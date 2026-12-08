@@ -1103,12 +1103,12 @@ public:
   const char* _reg_save_policy;
 
   CallNativeNode(const TypeFunc* tf, address addr, const char* name,
-                 const TypePtr* adr_type,
+                 const TypePtr* out_adr_type, const TypePtr* in_adr_type,
                  const GrowableArray<VMReg>& arg_regs,
                  const GrowableArray<VMReg>& ret_regs,
                  int shadow_space_bytes,
                  const char* reg_save_policy)
-    : CallNode(tf, addr, adr_type), _arg_regs(arg_regs),
+    : CallNode(tf, addr, out_adr_type, in_adr_type), _arg_regs(arg_regs),
       _ret_regs(ret_regs), _shadow_space_bytes(shadow_space_bytes),
       _reg_save_policy(reg_save_policy)
   {

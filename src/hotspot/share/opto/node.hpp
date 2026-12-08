@@ -954,7 +954,7 @@ public:
   do_node(CallLeaf) \
   do_node(CallLeafNoFP) \
   do_node(CallLeafPure) \
-  do_node(CallNative)
+  do_node(CallNative) \
   do_node(CallRuntime) \
   do_node(CallStaticJava) \
   do_node(Catch) \
@@ -1006,6 +1006,7 @@ public:
   do_node(MachCallDynamicJava) \
   do_node(MachCallJava) \
   do_node(MachCallLeaf) \
+  do_node(MachCallNative) \
   do_node(MachCallRuntime) \
   do_node(MachCallStaticJava) \
   do_node(MachConstantBase) \

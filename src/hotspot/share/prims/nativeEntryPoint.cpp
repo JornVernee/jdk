@@ -102,7 +102,7 @@ JNI_ENTRY(jstring, NEP_computeRegSavePolicy(JNIEnv* env, jclass _unused, jobject
     policy[i] = 'E';
   }
 
-  objArrayOop volatile_regs_oop = oop_cast<objArrayOop>(JNIHandles::resolve(volatile_regs));
+  refArrayOop volatile_regs_oop = oop_cast<refArrayOop>(JNIHandles::resolve(volatile_regs));
   for (int i = 0; i < volatile_regs_oop->length(); i++) {
     VMReg vmr = as_VMReg(ForeignGlobals::parse_vmstorage(volatile_regs_oop->obj_at(i)));
     // Not every VMStorage is representable as a VMReg,

@@ -1673,7 +1673,7 @@ int MachCallRuntimeNode::ret_addr_offset() const {
   return offset;
 }
 
-int MachCallNativeNode::ret_addr_offset() {
+int MachCallNativeNode::ret_addr_offset() const {
   int offset = 13; // movq r10,#addr; callq (r10)
   offset += clear_avx_size();
   return offset;
@@ -4582,6 +4582,12 @@ encode %{
 
   enc_class Java_To_Runtime(method meth) %{
     __ lea(r10, RuntimeAddress((address)$meth$$method));
+    __ call(r10);
+    __ post_call_nop();
+  %}
+
+  enc_class Java_To_External(method meth) %{
+    __ lea(r10, ExternalAddress((address)$meth$$method));
     __ call(r10);
     __ post_call_nop();
   %}
@@ -17088,7 +17094,7 @@ instruct CallNativeDirect(method meth)
 
   ins_cost(300);
   format %{ "call_native " %}
-  ins_encode(clear_avx, Java_To_Runtime(meth));
+  ins_encode(clear_avx, Java_To_External(meth));
   ins_pipe(pipe_slow);
 %}
 

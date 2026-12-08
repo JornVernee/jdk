@@ -1101,6 +1101,7 @@ class jdk_internal_foreign_abi_NativeEntryPoint: AllStatic {
   static int _needs_transition_offset;
   static int _needs_return_buffer_offset;
   static int _uses_address_pairs_offset;
+  static int _capturing_state_offset;
   static int _method_type_offset;
   static int _downcall_stub_address_offset;
   static int _c2RegSavePolicy_offset;
@@ -1117,12 +1118,19 @@ class jdk_internal_foreign_abi_NativeEntryPoint: AllStatic {
   static jboolean   needs_transition(oop entry);
   static jboolean   needs_return_buffer(oop entry);
   static jboolean   uses_address_pairs(oop entry);
+  static jboolean   capturing_state(oop entry);
   static oop        method_type(oop entry);
   static jlong      downcall_stub_address(oop entry);
   static oop        c2RegSavePolicy(oop entry);
 
   // Accessors for code generation:
   static int downcall_stub_address_offset_in_bytes() { return _downcall_stub_address_offset; }
+
+  static bool is_subclass(Klass* klass) {
+    return vmClasses::NativeEntryPoint_klass() != nullptr &&
+      klass->is_subclass_of(vmClasses::NativeEntryPoint_klass());
+  }
+  static bool is_instance(oop obj);
 };
 
 class jdk_internal_foreign_abi_ABIDescriptor: AllStatic {

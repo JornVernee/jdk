@@ -66,6 +66,7 @@ ciNativeEntryPoint::ciNativeEntryPoint(instanceHandle h_i) : ciInstance(h_i) {
   _needs_transition = jdk_internal_foreign_abi_NativeEntryPoint::needs_transition(get_oop());
   _needs_return_buffer = jdk_internal_foreign_abi_NativeEntryPoint::needs_return_buffer(get_oop());
   _uses_address_pairs = jdk_internal_foreign_abi_NativeEntryPoint::uses_address_pairs(get_oop());
+  _captures_state = jdk_internal_foreign_abi_NativeEntryPoint::capturing_state(get_oop());
 
   oop c2_reg_save_policy_str = jdk_internal_foreign_abi_NativeEntryPoint::c2RegSavePolicy(get_oop());
   assert(c2_reg_save_policy_str != NULL, "Must have save policy");
@@ -94,6 +95,10 @@ bool ciNativeEntryPoint::needs_return_buffer() const {
 
 bool ciNativeEntryPoint::uses_address_pairs() const {
   return _uses_address_pairs;
+}
+
+bool ciNativeEntryPoint::captures_state() const {
+  return _captures_state;
 }
 
 const char* ciNativeEntryPoint::c2_reg_save_policy() const {

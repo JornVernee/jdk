@@ -3182,6 +3182,7 @@ int jdk_internal_foreign_abi_NativeEntryPoint::_returnMoves_offset;
 int jdk_internal_foreign_abi_NativeEntryPoint::_needs_transition_offset;
 int jdk_internal_foreign_abi_NativeEntryPoint::_needs_return_buffer_offset;
 int jdk_internal_foreign_abi_NativeEntryPoint::_uses_address_pairs_offset;
+int jdk_internal_foreign_abi_NativeEntryPoint::_capturing_state_offset;
 int jdk_internal_foreign_abi_NativeEntryPoint::_method_type_offset;
 int jdk_internal_foreign_abi_NativeEntryPoint::_downcall_stub_address_offset;
 int jdk_internal_foreign_abi_NativeEntryPoint::_c2RegSavePolicy_offset;
@@ -3193,6 +3194,7 @@ int jdk_internal_foreign_abi_NativeEntryPoint::_c2RegSavePolicy_offset;
   macro(_needs_transition_offset,      k, "needsTransition",     bool_signature, false); \
   macro(_needs_return_buffer_offset,   k, "needsReturnBuffer",   bool_signature, false); \
   macro(_uses_address_pairs_offset,    k, "usesAddressPairs",    bool_signature, false); \
+  macro(_capturing_state_offset,       k, "capturingState",      bool_signature, false); \
   macro(_method_type_offset,           k, "methodType",          java_lang_invoke_MethodType_signature, false); \
   macro(_downcall_stub_address_offset, k, "downcallStubAddress", long_signature, false); \
   macro(_c2RegSavePolicy_offset,       k, "c2RegSavePolicy",     string_signature, false);
@@ -3232,6 +3234,10 @@ jboolean jdk_internal_foreign_abi_NativeEntryPoint::uses_address_pairs(oop entry
   return entry->bool_field(_uses_address_pairs_offset);
 }
 
+jboolean jdk_internal_foreign_abi_NativeEntryPoint::capturing_state(oop entry) {
+  return entry->bool_field(_capturing_state_offset);
+}
+
 oop jdk_internal_foreign_abi_NativeEntryPoint::method_type(oop entry) {
   return entry->obj_field(_method_type_offset);
 }
@@ -3242,6 +3248,10 @@ jlong jdk_internal_foreign_abi_NativeEntryPoint::downcall_stub_address(oop entry
 
 oop jdk_internal_foreign_abi_NativeEntryPoint::c2RegSavePolicy(oop entry) {
   return entry->obj_field(_c2RegSavePolicy_offset);
+}
+
+bool jdk_internal_foreign_abi_NativeEntryPoint::is_instance(oop obj) {
+  return obj != nullptr && is_subclass(obj->klass());
 }
 
 int jdk_internal_foreign_abi_ABIDescriptor::_inputStorage_offset;

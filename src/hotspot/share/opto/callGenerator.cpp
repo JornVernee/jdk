@@ -1404,11 +1404,11 @@ CallGenerator* CallGenerator::for_method_handle_inline(JVMState* jvms, ciMethod*
         if (addr_n->Opcode() == Op_ConL && nep_n->Opcode() == Op_ConP) {
           input_not_const = false;
 
-          const TypeOopPtr* nep_t = nep_n->bottom_type()->is_oopptr();
+          const TypeOopPtr* nep_t = nep_n->bottom_type()->isa_oopptr();
           ciNativeEntryPoint* nep = nep_t->const_oop()->as_native_entry_point();
 
-          if (!nep->needs_transition() && !nep->needs_return_buffer() && !nep->uses_address_pairs()) {
-            const TypeLong* addr_t = addr_n->bottom_type()->is_long();
+          if (!nep->needs_transition() && !nep->needs_return_buffer() && !nep->uses_address_pairs() && !nep->captures_state()) {
+            const TypeLong* addr_t = addr_n->bottom_type()->isa_long();
             address addr = (address) addr_t->get_con();
 
             return new NativeCallGenerator(callee, addr, nep);

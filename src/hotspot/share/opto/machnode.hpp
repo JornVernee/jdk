@@ -1143,7 +1143,7 @@ public:
     init_class_id(Class_MachCallNative);
   }
 
-  virtual int ret_addr_offset();
+  virtual int ret_addr_offset() const;
 #ifndef PRODUCT
   virtual void dump_spec(outputStream *st) const;
 #endif

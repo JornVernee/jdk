@@ -50,6 +50,7 @@ public class NativeEntryPoint {
     private final boolean needsTransition;
     private final boolean needsReturnBuffer;
     private final boolean usesAddressPairs;
+    private final boolean capturingState;
 
     private final String c2RegSavePolicy;
 
@@ -86,7 +87,8 @@ public class NativeEntryPoint {
 
     private NativeEntryPoint(MethodType methodType, long downcallStubAddress,
                              int shadowSpace, VMStorage[] argMoves, VMStorage[] returnMoves, boolean needsTransition,
-                             boolean needsReturnBuffer, boolean usesAddressPairs,  String c2RegSavePolicy) {
+                             boolean needsReturnBuffer, boolean usesAddressPairs, boolean capturingState,
+                             String c2RegSavePolicy) {
         this.methodType = methodType;
         this.downcallStubAddress = downcallStubAddress;
         this.shadowSpace = shadowSpace;
@@ -95,6 +97,7 @@ public class NativeEntryPoint {
         this.needsTransition = needsTransition;
         this.needsReturnBuffer = needsReturnBuffer;
         this.usesAddressPairs = usesAddressPairs;
+        this.capturingState = capturingState;
         this.c2RegSavePolicy = c2RegSavePolicy;
     }
 
@@ -121,7 +124,7 @@ public class NativeEntryPoint {
             String regSavePolicy = computeRegSavePolicy(abi.allVoltatileRegs());
             NativeEntryPoint nep = new NativeEntryPoint(methodType, downcallStub,
                     abi.shadowSpace, argMoves, returnMoves,
-                    needsTransition, needsReturnBuffer, usingAddressPairs,
+                    needsTransition, needsReturnBuffer, usingAddressPairs, capturedStateMask != 0,
                     regSavePolicy);
             CLEANER.register(nep, () -> freeDowncallStub(downcallStub));
             return nep;
